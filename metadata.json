@@ -1,0 +1,6 @@
+{
+  "name": "Unipillar JoSAA Portal",
+  "description": "A comprehensive JoSAA counseling assistant with rank prediction, seat matrix, and fee calculator analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

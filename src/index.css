@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&family=Public+Sans:wght@400;700;900&display=swap');
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-accent: "Public Sans", sans-serif;
+
+  --color-primary: #10b981;
+  --color-primary-dark: #059669;
+  --color-brutal-black: #0A0A0A;
+  --color-brutal-white: #FFFFFF;
+  --color-brutal-bg: #F9F9F9;
+  --color-brutal-muted: #878787;
+
+  --shadow-brutal: 4px 4px 0px #0A0A0A;
+  --shadow-brutal-lg: 8px 8px 0px #0A0A0A;
+}
+
+@layer base {
+  body {
+    @apply bg-brutal-bg text-brutal-black font-body antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .brutal-border {
+    @apply border-2 border-brutal-black;
+  }
+
+  .brutal-card {
+    @apply bg-brutal-white border-2 border-brutal-black shadow-brutal transition-all duration-200;
+  }
+
+  .brutal-card:hover {
+    @apply shadow-brutal-lg -translate-x-1 -translate-y-1;
+  }
+
+  .brutal-button {
+    @apply bg-primary text-brutal-white font-display font-bold py-3 px-6 border-2 border-brutal-black shadow-brutal hover:shadow-none hover:translate-x-1 hover:translate-y-1 active:translate-x-1 active:translate-y-1 active:shadow-none transition-all duration-200;
+  }
+
+  .brutal-input {
+    @apply w-full bg-brutal-white border-2 border-brutal-black p-3 focus:outline-none focus:ring-0 focus:border-primary transition-all font-medium rounded-none;
+  }
+}
