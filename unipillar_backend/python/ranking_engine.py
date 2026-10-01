@@ -108,6 +108,11 @@ def compute_location_multiplier(college_state, home_state):
 def classify(row, rank):
 
     cutoff = row["predicted_closing_rank_2026"]
+    if isinstance(rank, dict):
+        rank = rank.get(
+            "advanced" if str(row.get("institute_type")).upper() == "IIT" else "main",
+            0,
+        )
 
     if rank <= cutoff * 0.6:
         return "SAFE"
@@ -211,12 +216,10 @@ def generate_personalized_rankings(
         df['prestige_multi'] = (
             df['Global_Prestige_Index']
             .apply(
-                lambda x: math.exp(
-                    -1.5 * (
-                        (x - min_prestige)
-                        / (max_prestige - min_prestige)
-                    )
-                )
+                lambda x: 0.2 + (0.8 * (
+                    (x - min_prestige)
+                    / (max_prestige - min_prestige)
+                ))
             )
         )
 

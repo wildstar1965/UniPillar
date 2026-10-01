@@ -5,6 +5,7 @@ export class GeneratePreferencesDto {
     category: string;
     homeState: string;
     gender: string;
+    pwd?: string | boolean;
   };
 
   weights: {

@@ -102,6 +102,9 @@ def generate_master_predictions(
             .str.strip()
         )
 
+    df['institute_type'] = df['institute_type'].str.upper()
+    df['Quota'] = df['Quota'].str.upper()
+
     # =========================
     # CATEGORY NORMALIZATION
     # =========================
@@ -171,11 +174,11 @@ def generate_master_predictions(
     if gender.startswith('female'):
 
         filtered_df = filtered_df[
-            filtered_df['Gender_lower']
-            .isin([
-                'female-only',
-                'female-only (including supernumerary)'
-            ])
+            filtered_df['Gender_lower'].str.contains(
+                'gender-neutral|female-only',
+                na=False,
+                regex=True,
+            )
         ]
 
     else:

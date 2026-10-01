@@ -87,7 +87,9 @@ export class PredictorService {
       const pythonPath = process.env.PYTHON_CMD || 'python';
 
       const scriptPath = path.join(
-        process.cwd(),
+        __dirname,
+        '..',
+        '..',
         'python',
         'josaa_predictor.py',
       );

@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import * as path from 'path';
 import { PrismaService } from '../prisma/prisma.service';
 import { spawn } from 'child_process';
 import { GeneratePreferencesDto } from './generate-preferences.dto';
@@ -42,9 +43,13 @@ export class PreferencesService {
         return new Promise((resolve, reject) => {
 
             const pythonPath = process.env.PYTHON_CMD || 'python3';
+            const scriptPath = path.resolve(
+                __dirname,
+                '../../python/main.py',
+            );
             const py = spawn(
                 pythonPath,
-                ['-u', 'python/main.py'],
+                ['-u', scriptPath],
             );
 
             let output = '';

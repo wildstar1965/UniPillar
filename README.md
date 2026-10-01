@@ -17,6 +17,8 @@ UniPillar is an AI-assisted college counselling platform for students preparing 
 - Razorpay premium checkout: order creation, payment signature verification, and webhook processing.
 - Global API throttling, CORS handling, DTO validation support, and automated backend tests.
 
+The detailed implementation and algorithm walkthrough is available in [TECHNICAL_STACK_AND_ML.md](TECHNICAL_STACK_AND_ML.md). The recommendation system is rule-based rather than a trained ML model, and its eligibility checks run before personalized ranking.
+
 ## Technology Stack
 
 ### Frontend

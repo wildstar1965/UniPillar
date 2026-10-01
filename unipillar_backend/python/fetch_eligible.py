@@ -4,9 +4,10 @@ import numpy as np
 
 def build_valid_categories(category, pwd):
     category = str(category).strip().upper()
+    base_category = category.replace(" (PWD)", "")
 
     if not pwd:
-        return [category]
+        return [base_category]
 
     mapping = {
         "OPEN": ["OPEN", "OPEN (PWD)"],
@@ -16,7 +17,7 @@ def build_valid_categories(category, pwd):
         "ST": ["ST", "ST (PWD)"]
     }
 
-    return mapping.get(category, [category])
+    return mapping.get(base_category, [base_category, category])
 
 
 def fetch_eligible_colleges(df, user_profile):
@@ -45,17 +46,18 @@ def fetch_eligible_colleges(df, user_profile):
     df["clean_gender"] = df["Gender"].astype(str).str.strip().str.upper()
     df["clean_state"] = df["college_state"].astype(str).str.strip().str.upper()
     df["clean_quota"] = df["Quota"].astype(str).str.strip().str.upper()
+    df["institute_type"] = df["institute_type"].astype(str).str.strip().str.upper()
 
     # -----------------------------
     # GENDER FILTER (OLD LOGIC RESTORED)
     # -----------------------------
-    if gender == "GENDER-NEUTRAL":
-        df = df[df["clean_gender"].str.contains("GENDER-NEUTRAL", na=False)].copy()
-    else:
+    if gender.startswith("FEMALE"):
         df = df[
             df["clean_gender"].str.contains("GENDER-NEUTRAL", na=False)
             | df["clean_gender"].str.contains("FEMALE", na=False)
         ].copy()
+    else:
+        df = df[df["clean_gender"].str.contains("GENDER-NEUTRAL", na=False)].copy()
 
     # -----------------------------
     # HOME STATE / QUOTA LOGIC
@@ -87,8 +89,9 @@ def fetch_eligible_colleges(df, user_profile):
         all_matches = []
 
         # ---------------- OPEN SEATS ----------------
+        open_categories = ["OPEN", "OPEN (PWD)"] if pwd else ["OPEN"]
         open_pool = data[
-            data["clean_category"].isin(["OPEN", "OPEN (PWD)"])
+            data["clean_category"].isin(open_categories)
         ].copy()
 
         if crl_rank and crl_rank > 0:
